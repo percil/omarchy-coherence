@@ -62,6 +62,8 @@ Slow breathing near 0.1 Hz brings breathing and heart rate rhythms into step and
 
 So the default is 6 breaths per minute with equal halves, which keeps the wave symmetric. If you want the rate with the strongest single result, set the rhythm to 5.5. The range is 4.5 to 7 so you can find your own resonance rate. This plugin is a breathing pacer, not a medical device.
 
+The full notes on rhythm, inhale/exhale ratio, session length and practical tips, with quotes from each source, are in [docs/cardiac-coherence.md](docs/cardiac-coherence.md).
+
 ## Files and dependencies
 
 - Settings and schedule: `~/.local/state/omarchy/coherence.json`
