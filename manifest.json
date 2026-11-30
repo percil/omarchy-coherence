@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.percil.coherence",
+  "name": "Cardiac Coherence",
+  "version": "1.0.0",
+  "author": "percil",
+  "license": "MIT",
+  "description": "Cardiac coherence breathing: a ball rides a scrolling sine wave (inhale on the rise, exhale on the fall, 6 breaths/min by default), with periodic reminders that stay quiet under do-not-disturb and keep the screen awake during a session.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Cardiac Coherence",
+    "description": "Breathing reminders and a guided resonance-breathing session",
+    "category": "Health",
+    "aliases": ["coherence", "breathing", "respiration", "resonance"],
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
