@@ -12,7 +12,7 @@ import "Model.js" as Model
 // monitor) never sends duplicate reminders.
 //
 // State file: ~/.local/state/omarchy/coherence.json
-// IPC: omarchy-shell coherence start <minutes, 0 = configured> | stop | remindNow | snooze <min> | status
+// IPC: omarchy-shell coherence start <minutes, 0 = configured> | stop | toggle | remindNow | snooze <min> | status
 Item {
   id: root
 
@@ -226,6 +226,12 @@ Item {
     target: "coherence"
     function start(minutes: string): string { root.start(minutes); return root.running ? "started" : "busy" }
     function stop(): string { root.stop(false); return "stopped" }
+    // Argument-free, so a Hyprland binding can call it: { ipc = "coherence.toggle" }.
+    function toggle(): string {
+      if (root.running) { root.stop(false); return "stopped" }
+      root.start(0)
+      return root.running ? "started" : "busy"
+    }
     function remindNow(): string {
       root.save(Object.assign({}, root.state, { nextDue: Date.now() - 1000 }))
       root.tick()

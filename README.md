@@ -26,6 +26,35 @@ omarchy bar move io.github.percil.coherence --section right
 - **Middle click** starts a session right away.
 - **Esc** or **Q** stops a session early.
 
+### Keyboard
+
+The panel works from the keyboard alone, like Omarchy's own panels:
+
+| Key | Action |
+|---|---|
+| **↑ ↓** or **k j** | Move between rows (the first press shows the cursor) |
+| **← →** or **h l** | Change the setting under the cursor, by its step (1 min, 0.5 breath/min, 15 min, 1 h) |
+| **Enter** or **Space** | Start or stop a session, flip *Remind me*, or type a value into a number field (**Enter** or **Esc** to finish) |
+| **S** | Start or stop a session from any row |
+| **Tab** | Move to the next panel in the bar section |
+| **Esc** | Close the panel |
+
+Opening the panel and pressing **Enter** starts a session.
+
+### Shortcut
+
+A plugin can't add key bindings itself, so add one to `~/.config/hypr/bindings.lua`. This one starts a session with your settings, and the same keys stop it:
+
+```lua
+o.bind("SUPER + ALT + C", "Cardiac coherence", { ipc = "coherence.toggle" })
+```
+
+To open the panel from the keyboard instead:
+
+```lua
+o.bind("SUPER + ALT + SHIFT + C", "Cardiac coherence panel", { panel = "io.github.percil.coherence" })
+```
+
 Sessions always end on a whole breath, the one closest to the length you chose.
 
 ### Settings
@@ -46,6 +75,7 @@ The interval restarts after every session, so a session at 10:40 moves the next 
 omarchy-shell coherence start 0      # session with the configured length
 omarchy-shell coherence start 10     # 10-minute session
 omarchy-shell coherence stop
+omarchy-shell coherence toggle       # start with the configured length, or stop
 omarchy-shell coherence snooze 30    # next reminder in 30 minutes
 omarchy-shell coherence remindNow    # send a reminder now (still respects do-not-disturb)
 omarchy-shell coherence status       # JSON

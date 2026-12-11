@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.percil.coherence",
   "name": "Cardiac Coherence",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "percil",
   "license": "MIT",
   "description": "Cardiac coherence breathing: a ball rides a scrolling sine wave (inhale on the rise, exhale on the fall, 6 breaths/min by default), with periodic reminders that stay quiet under do-not-disturb and keep the screen awake during a session.",

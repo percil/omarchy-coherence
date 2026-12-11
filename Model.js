@@ -20,6 +20,16 @@ var LIMITS = {
   endHour: [1, 24]
 }
 
+// One press of Left/Right (or one click on a field arrow) moves a setting by
+// this much. The panel's keyboard cursor and its mouse controls share it.
+var STEPS = {
+  durationMin: 1,
+  bpm: 0.5,
+  intervalMin: 15,
+  startHour: 1,
+  endHour: 1
+}
+
 // A reminder that was due more than this long ago (machine asleep, shell
 // down) is not sent late: the schedule restarts from now instead.
 var STALE_MS = 15 * 60 * 1000
@@ -45,6 +55,19 @@ function sanitizeConfig(raw) {
   out.endHour = Math.round(out.endHour)
   out.bpm = Math.round(out.bpm * 2) / 2   // half-breath steps: 4.5, 5, 5.5 ...
   return out
+}
+
+// The config patch one keyboard step makes on `key` (dir > 0 up, < 0 down),
+// or null when the key has no step or the value already sits at its limit.
+function stepConfig(config, key, dir) {
+  if (!dir || !Object.prototype.hasOwnProperty.call(STEPS, key)) return null
+  var cfg = sanitizeConfig(config)
+  var lim = LIMITS[key]
+  var next = clamp(cfg[key] + (dir > 0 ? 1 : -1) * STEPS[key], lim[0], lim[1])
+  if (next === cfg[key]) return null
+  var patch = {}
+  patch[key] = next
+  return patch
 }
 
 function sanitizeState(raw) {
@@ -145,8 +168,8 @@ function phaseRemaining(t, bpm) {
 
 if (typeof module !== "undefined") {
   module.exports = {
-    DEFAULTS: DEFAULTS, LIMITS: LIMITS, STALE_MS: STALE_MS,
-    sanitizeConfig: sanitizeConfig, sanitizeState: sanitizeState,
+    DEFAULTS: DEFAULTS, LIMITS: LIMITS, STEPS: STEPS, STALE_MS: STALE_MS,
+    sanitizeConfig: sanitizeConfig, stepConfig: stepConfig, sanitizeState: sanitizeState,
     dayKey: dayKey, todayCount: todayCount, withSessionDone: withSessionDone,
     inActiveHours: inActiveHours, decide: decide,
     periodSec: periodSec, sessionCycles: sessionCycles, sessionSec: sessionSec,

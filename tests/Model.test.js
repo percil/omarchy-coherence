@@ -72,4 +72,19 @@ assert.strictEqual(M.phaseRemaining(0.2, 6), 5)
 assert.strictEqual(M.phaseRemaining(4.5, 6), 1)
 assert.strictEqual(M.phaseRemaining(7.2, 6), 3)
 
+// --- keyboard steps (objects come from another vm realm: compare as JSON)
+const step = (...a) => JSON.parse(JSON.stringify(M.stepConfig(...a)))
+const base = M.sanitizeConfig({})
+assert.deepStrictEqual(step(base, "durationMin", 1), { durationMin: 6 })
+assert.deepStrictEqual(step(base, "bpm", -1), { bpm: 5.5 })
+assert.deepStrictEqual(step(base, "intervalMin", 1), { intervalMin: 135 })
+assert.deepStrictEqual(step(base, "endHour", -1), { endHour: 23 })
+assert.strictEqual(M.stepConfig(base, "endHour", 1), null)          // already at 24
+assert.strictEqual(M.stepConfig(base, "startHour", -1), null)       // already at 0
+assert.strictEqual(M.stepConfig({ bpm: 7 }, "bpm", 1), null)
+assert.deepStrictEqual(step({ intervalMin: 20 }, "intervalMin", -1), { intervalMin: 15 })  // clamps
+assert.strictEqual(M.stepConfig(base, "enabled", 1), null)          // not a stepped setting
+assert.strictEqual(M.stepConfig(base, "toString", 1), null)
+assert.strictEqual(M.stepConfig(base, "durationMin", 0), null)
+
 console.log("coherence Model: all tests passed")
