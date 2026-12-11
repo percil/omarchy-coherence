@@ -14,6 +14,8 @@ A cardiac coherence (resonance breathing) plugin for the Omarchy shell.
 omarchy plugin add https://github.com/percil/omarchy-coherence.git --enable
 ```
 
+After `omarchy plugin update`, run `omarchy restart shell`: the plugin's service stays loaded through plugin reloads, so new commands (such as `coherence toggle`) only appear after a restart.
+
 The bar widget goes to the right section. Move it like any other widget:
 
 ```bash
@@ -34,7 +36,7 @@ The panel works from the keyboard alone, like Omarchy's own panels:
 |---|---|
 | **↑ ↓** or **k j** | Move between rows (the first press shows the cursor) |
 | **← →** or **h l** | Change the setting under the cursor, by its step (1 min, 0.5 breath/min, 15 min, 1 h) |
-| **Enter** or **Space** | Start or stop a session, flip *Remind me*, or type a value into a number field (**Enter** or **Esc** to finish) |
+| **Enter** or **Space** | Start or stop a session, flip *Remind me*, or type a value into a number field (**Enter** or **Esc** to finish; after clicking into a field, the first **Esc** leaves the field and the second closes the panel) |
 | **S** | Start or stop a session from any row |
 | **Tab** | Move to the next panel in the bar section |
 | **Esc** | Close the panel |
